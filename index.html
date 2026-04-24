@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliment Machine 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffecd2);
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(255, 100, 130, 0.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.8rem;
+      color: #ff4d7d;
+      margin-bottom: 0.4rem;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 2rem;
+    }
+
+    .compliment-box {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff3f8, #fff8e7);
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 2px dashed #ffb3c6;
+      transition: all 0.3s ease;
+    }
+
+    .compliment-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.5;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .compliment-text.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .compliment-text.placeholder {
+      opacity: 1;
+      transform: scale(1);
+      color: #ccc;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: white;
+      background: linear-gradient(135deg, #ff4d7d, #ff8c42);
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 125, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(255, 77, 125, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 12px rgba(255, 77, 125, 0.35);
+    }
+
+    .counter {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #bbb;
+    }
+
+    .counter span {
+      color: #ff4d7d;
+      font-weight: 700;
+    }
+
+    /* Floating emoji decorations */
+    .float {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp linear infinite;
+      opacity: 0.15;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.15; }
+      90%  { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <div class="card">
+    <h1>Compliment Machine 🌟</h1>
+    <p class="subtitle">Your daily dose of sunshine ☀️</p>
+
+    <div class="compliment-box">
+      <p class="compliment-text placeholder" id="complimentText">
+        Press the button to receive your compliment!
+      </p>
+    </div>
+
+    <button class="btn" id="complimentBtn" onclick="showCompliment()">
+      Click for a Compliment!
+    </button>
+
+    <p class="counter">
+      Compliments received: <span id="count">0</span>
+    </p>
+  </div>
+
+  <script>
+    const compliments = [
+      "You light up every room you walk into! ✨",
+      "The world is a genuinely better place because you're in it. 🌍",
+      "Your kindness is like a warm hug — it makes everything better. 🤗",
+      "You have an incredible ability to make people feel seen. 👀💛",
+      "Your creativity knows absolutely no limits! 🎨",
+      "Everything you do, you do with such wonderful intention. 💫",
+      "You're stronger than you know and braver than you feel. 💪",
+      "Your laugh is literally contagious — keep spreading it! 😄",
+      "You inspire the people around you without even trying. 🌟",
+      "You're the reason someone smiled today. 😊",
+      "Your patience and grace are truly something special. 🕊️",
+      "You bring so much color and joy to ordinary moments. 🌈",
+      "Your hard work doesn't go unnoticed — it's amazing! 🏆",
+      "You have the most wonderfully unique perspective on things. 🔭",
+      "Being around you feels like the best kind of adventure. 🗺️",
+      "You handle challenges with impressive elegance and calm. 🧘",
+      "Your heart is pure gold and people treasure it. 💛",
+      "You make difficult things look effortless — that's a gift! 🎁",
+      "You've got this. Whatever 'this' is — you've absolutely got it. 🚀",
+      "Your energy is magnetic and absolutely wonderful. 🧲",
+      "You are enough, exactly as you are, right now. 🌸",
+      "Honestly? The world needs more people like you. 🌎",
+      "You are a walking, talking masterpiece. 🖼️",
+      "Your potential is limitless and your future is bright! ☀️",
+    ];
+
+    let count = 0;
+    let lastIndex = -1;
+
+    function showCompliment() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * compliments.length);
+      } while (index === lastIndex && compliments.length > 1);
+      lastIndex = index;
+
+      const el = document.getElementById('complimentText');
+      el.classList.remove('visible', 'placeholder');
+
+      setTimeout(() => {
+        el.textContent = compliments[index];
+        el.classList.add('visible');
+      }, 150);
+
+      count++;
+      document.getElementById('count').textContent = count;
+
+      launchConfetti();
+    }
+
+    // Simple canvas confetti
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#ff4d7d','#ff8c42','#ffd166','#06d6a0','#118ab2','#a29bfe'];
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement('div');
+        const size = 8 + Math.random() * 10;
+        piece.style.cssText = `
+          position: fixed;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          left: ${10 + Math.random() * 80}%;
+          top: 100%;
+          opacity: 1;
+          pointer-events: none;
+          z-index: 999;
+          transition: none;
+        `;
+        container.appendChild(piece);
+
+        const duration = 900 + Math.random() * 700;
+        const endY = -(200 + Math.random() * 300);
+        const endX = (Math.random() - 0.5) * 200;
+
+        piece.animate([
+          { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(${endY}px) translateX(${endX}px) rotate(${Math.random()*720}deg)`, opacity: 0 }
+        ], {
+          duration,
+          easing: 'ease-out',
+          fill: 'forwards'
+        }).onfinish = () => piece.remove();
+      }
+    }
+
+    // Ambient floating emojis
+    const emojis = ['⭐','💖','✨','🌸','🎉','🌈','💫','🦋','🌟','🎊'];
+    function spawnFloat() {
+      const el = document.createElement('div');
+      el.className = 'float';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const dur = 8 + Math.random() * 10;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = '0s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
+    }
+    setInterval(spawnFloat, 1800);
+    spawnFloat();
+  </script>
+</body>
+</html>
